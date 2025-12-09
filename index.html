@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Royal Fitness — Dark Premium</title>
+
+  <!-- icons & small libs -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@next/dist/aos.css" rel="stylesheet">
+
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========= Theme variables (Dark Premium: black + gold) ========= */
+    :root{
+      --bg: #0b0b0c;            /* page background */
+      --panel: #0f1112;         /* card background */
+      --muted: #bfc6c9;         /* muted text */
+      --accent: #f4c542;        /* gold accent */
+      --accent-2: #f7d97a;      /* lighter gold */
+      --white: #ffffff;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      --max-width: 1200px;
+      --gap: 1.6rem;
+      --container-pad: 6%;
+    }
+
+    /* ===== Reset & base ===== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{font-size:62.5%}
+    body{
+      font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #060606 0%, #0d0d0f 100%);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%;height:auto}
+
+    /* ===== Layout ===== */
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:3.2rem var(--container-pad)}
+
+    header{
+      position:fixed;inset:0 0 auto 0;
+      background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15));
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      z-index:100;
+    }
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;max-width:var(--max-width);margin:0 auto;padding:1.2rem var(--container-pad)}
+    .logo{font-size:2.4rem;font-weight:900;letter-spacing:.12rem}
+    .logo span{color:var(--accent);}
+
+    nav ul{display:flex;gap:2rem;align-items:center;list-style:none}
+    nav a{font-size:1.5rem;color:var(--muted);padding:.4rem .2rem;border-bottom:2px solid transparent;transition:.18s}
+    nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+    .cta{padding:.6rem 1.2rem;border-radius:10px;border:1px solid rgba(255,255,255,0.06);color:var(--accent);font-weight:700}
+    .cta:hover{background:linear-gradient(90deg,rgba(244,197,66,0.12),rgba(247,217,122,0.06));color:#0a0a0a}
+
+    /* hamburger for mobile */
+    #menu-btn{display:none;font-size:2.8rem;color:var(--accent);cursor:pointer}
+
+    /* ===== HERO ===== */
+    .hero{display:grid;grid-template-columns:1fr 520px;gap:3.2rem;align-items:center;padding-top:8rem}
+    .hero-left h3{font-size:1.8rem;color:var(--muted);font-weight:500;margin-bottom:.6rem}
+    .hero-left h1{font-size:4.6rem;line-height:1.02;margin-bottom:1.2rem;font-weight:900}
+    .hero-left p{color:var(--muted);font-size:1.6rem;margin-bottom:1.8rem;max-width:65ch}
+    .hero-actions{display:flex;gap:1.2rem;flex-wrap:wrap}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;padding:1rem 1.8rem;border-radius:10px;color:#111;font-weight:800;font-size:1.6rem}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:.95rem 1.6rem;border-radius:10px;color:var(--muted);font-weight:700}
+
+    .hero-right{position:relative;display:flex;align-items:center;justify-content:center}
+    .bg-words{position:absolute;font-size:14rem;color:rgba(244,197,66,0.03);font-weight:900;user-select:none;pointer-events:none;left:-6%;top:-6%}
+    .hero-img{width:96%;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);box-shadow:0 18px 60px rgba(0,0,0,0.6)}
+
+    /* set a max-height to avoid huge images on mobile */
+    .hero-img img{width:100%;height:420px;object-fit:cover}
+
+    /* ===== Sections ===== */
+    section{padding:5rem 0}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem}
+    .heading{font-size:2.8rem;font-weight:800}
+    .sub{color:var(--muted);font-size:1.5rem}
+
+    /* services grid */
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+    .card{background:var(--panel);padding:1.6rem;border-radius:12px;border:1px solid var(--glass);box-shadow:0 8px 30px rgba(0,0,0,0.6);text-align:center}
+    .card h4{font-size:1.8rem;margin-top:1rem;color:var(--white)}
+    .card p{color:var(--muted);font-size:1.4rem;margin-top:.6rem}
+
+    /* image sizes inside cards (kept original paths) */
+    .card img{width:100%;height:170px;object-fit:cover;border-radius:10px}
+
+    /* about layout */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+    .about-grid img{border-radius:12px;height:360px;object-fit:cover}
+
+    /* plans */
+    .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+    .plan{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:1.6rem;border-radius:12px;border:1px solid var(--glass);text-align:center}
+    .plan h2{font-size:2.4rem;margin-top:.6rem}
+    .plan ul{color:var(--muted);text-align:left;margin-top:1rem;padding-left:1.2rem}
+
+    /* reviews */
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+    .review-card{background:var(--panel);padding:1.2rem;border-radius:12px;border:1px solid var(--glass);text-align:center}
+    .review-card img{width:80px;height:80px;border-radius:8px;object-fit:cover}
+
+    /* attendance form */
+    .attendance .input-box{max-width:520px;margin:1.2rem auto;display:grid;gap:1rem}
+    .attendance input[type=text], .attendance input[type=email], .attendance input[type=file], .attendance button{
+      padding:1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white)
+    }
+    .attendance .result{display:flex;gap:1rem;align-items:center;padding:1rem;border-radius:10px;border:1px solid var(--glass);margin-top:1rem}
+    .attendance .result img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:2px solid var(--accent)}
+
+    /* chat & modal */
+    .chat-btn{position:fixed;right:2.2rem;bottom:2.2rem;background:var(--accent);width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#080808;font-size:2rem;box-shadow:0 14px 44px rgba(244,197,66,0.12);z-index:90}
+    .chat-panel{position:fixed;right:2.2rem;bottom:8.4rem;width:360px;max-width:calc(100% - 3rem);display:none;flex-direction:column;background:var(--panel);padding:0;border-radius:10px;border:1px solid var(--glass);z-index:95}
+    .chat-header{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#0a0a0a;padding:.8rem;border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:space-between}
+    .chat-body{padding:1rem;height:260px;overflow:auto;display:flex;flex-direction:column;gap:.6rem}
+    .chat-input{display:flex;border-top:1px solid rgba(255,255,255,0.03)}
+    .chat-input input{flex:1;padding:.8rem;border:none;background:transparent;color:var(--white)}
+    .chat-input button{padding:0 1rem;background:var(--accent);border:none;color:#0a0a0a}
+
+    /* footer */
+    footer{padding:2.4rem 0;border-top:1px solid rgba(255,255,255,0.02);margin-top:2.4rem}
+    .socials{display:flex;gap:1rem;justify-content:center}
+    .socials a{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    /* ===== Responsiveness ===== */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr;gap:2rem;padding-top:7.6rem}
+      .hero-img img{height:320px}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .plans-grid{grid-template-columns:repeat(2,1fr)}
+      .reviews{grid-template-columns:repeat(2,1fr)}
+      nav ul{display:none}
+      #menu-btn{display:inline-block}
+    }
+    @media (max-width:640px){
+      :root{--container-pad:4%}
+      .logo{font-size:2rem}
+      .hero-left h1{font-size:3.2rem}
+      .hero-img img{height:260px}
+      .card img{height:140px}
+      .services-grid{grid-template-columns:1fr}
+      .about-grid{grid-template-columns:1fr}
+      .plans-grid{grid-template-columns:1fr}
+      .reviews{grid-template-columns:1fr}
+      .header-inner{padding:1rem var(--container-pad)}
+    }
+
+    /* small scrollbar polish */
+    ::-webkit-scrollbar{width:10px;height:10px}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--accent-2));border-radius:10px}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">Carve<span>Body</span></div>
+
+      <nav aria-label="Main navigation">
+        <ul id="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#plans">Plans</a></li>
+          <li><a href="#review">Review</a></li>
+          <li><a href="#attendance">Attendance</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:1rem">
+        <button class="cta" id="joinBtn">Join Us</button>
+        <button id="menu-btn" aria-label="Toggle menu" title="Menu" class="bx bx-menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAP -->
+  <main class="wrap" id="home">
+    <!-- HERO -->
+    <section class="hero" aria-label="Hero section">
+      <div class="hero-left" data-aos="fade-up">
+        <h3>Build Your</h3>
+        <h1>Dream Physique</h1>
+        <p class="sub">Build strength. Build confidence. Build your best self — one rep at a time. Commit now — the rest will follow.</p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="#plans">Join Now</a>
+          <a class="btn-outline" href="#attendance">Mark Attendance</a>
+        </div>
+      </div>
+
+      <div class="hero-right" data-aos="fade-left">
+        <div class="bg-words">FITNESS</div>
+        <div class="hero-img">
+          <!-- image path preserved -->
+          <img src="images/home.png" alt="Athlete training">
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-head">
+        <div>
+          <h2 class="heading">Our <span style="color:var(--accent)">Services</span></h2>
+          <p class="sub">Personalized programs for all levels — beginners to athletes.</p>
+        </div>
+      </div>
+
+      <div class="services-grid" data-aos="fade-up">
+        <div class="card">
+          <img src="images/2.jpg" alt="physical fitness">
+          <h4>Physical Fitness</h4>
+          <p class="sub">Tailored workouts and progress tracking.</p>
+        </div>
+
+        <div class="card">
+          <img src="images/4.jpg" alt="weight gain">
+          <h4>Weight Gain</h4>
+          <p class="sub">Science-backed nutrition and training.</p>
+        </div>
+
+        <div class="card">
+          <!-- fixed broken tag; path unchanged -->
+          <img src="images/11.jpg" alt="strength training">
+          <h4>Strength Training</h4>
+          <p class="sub">Compound movements and progressive overload.</p>
+        </div>
+
+        <div class="card">
+          <img src="images/5.jpg" alt="fat loss">
+          <h4>Fat Loss</h4>
+          <p class="sub">Sustainable fat loss programs.</p>
+        </div>
+
+        <div class="card">
+          <img src="images/2.jpg" alt="weight lifting">
+          <h4>Weightlifting</h4>
+          <p class="sub">Technique-focused lifting classes.</p>
+        </div>
+
+        <div class="card">
+          <img src="images/11.jpg" alt="running">
+          <h4>Running</h4>
+          <p class="sub">Endurance and speed coaching.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="about-grid" data-aos="fade-up">
+        <div>
+          <img src="images/12.avif" alt="Gym interior">
+        </div>
+        <div>
+          <h2 class="heading">Why Choose <span style="color:var(--accent)">Us?</span></h2>
+          <p class="sub">At our gym, you're not just a member — you're part of a fitness community that motivates, supports, and grows together.</p>
+          <p class="sub">We offer state-of-the-art equipment, certified trainers, and customized workout plans to help you reach your unique goals faster and safer.</p>
+          <p class="sub">With flexible timings, clean facilities, and a motivating environment, we make your fitness journey not just effective — but enjoyable.</p>
+          <div style="margin-top:1.2rem">
+            <a class="btn-primary" href="#modal">Book a Free Class</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section id="plans">
+      <div class="section-head" style="margin-bottom:1.2rem">
+        <h2 class="heading">Our <span style="color:var(--accent)">Plans</span></h2>
+      </div>
+
+      <div class="plans-grid" data-aos="fade-up">
+        <div class="plan">
+          <h3 style="color:var(--accent)">BASIC</h3>
+          <h2>&#8377;10,000 <span style="font-size:1.2rem;color:var(--muted)">/Month</span></h2>
+          <ul>
+            <li>Smart Workout Plan</li>
+            <li>At Home Workout</li>
+          </ul>
+          <div style="margin-top:1rem"><a class="cta" href="#modal">Join Now</a></div>
+        </div>
+
+        <div class="plan">
+          <h3 style="color:var(--accent)">PRO</h3>
+          <h2>&#8377;15,000 <span style="font-size:1.2rem;color:var(--muted)">/Month</span></h2>
+          <ul>
+            <li>Pro GYMs</li>
+            <li>Smart Workout Plan</li>
+            <li>At Home Workout</li>
+          </ul>
+          <div style="margin-top:1rem"><a class="cta" href="#modal">Join Now</a></div>
+        </div>
+
+        <div class="plan">
+          <h3 style="color:var(--accent)">PREMIUM</h3>
+          <h2>&#8377;30,000 <span style="font-size:1.2rem;color:var(--muted)">/Month</span></h2>
+          <ul>
+            <li>ELITE GYMs and Classes</li>
+            <li>Personal Trainer</li>
+            <li>Nutrition Counseling</li>
+          </ul>
+          <div style="margin-top:1rem"><a class="cta" href="#modal">Join Now</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="review">
+      <div class="section-head">
+        <h2 class="heading">Client <span style="color:var(--accent)">Reviews</span></h2>
+      </div>
+
+      <div class="reviews" data-aos="fade-up">
+        <div class="review-card center">
+          <img src="images/review2.png" alt="John">
+          <h4>John</h4>
+          <p class="sub">"Great trainers and supportive community."</p>
+        </div>
+
+        <div class="review-card center">
+          <img src="images/review1.png" alt="Stenvas">
+          <h4>Stenvas</h4>
+          <p class="sub">"I made visible progress in 8 weeks."</p>
+        </div>
+
+        <div class="review-card center">
+          <img src="images/review3.png" alt="Villiasha">
+          <h4>Villiasha</h4>
+          <p class="sub">"Clean gym and excellent programs."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section id="attendance" class="attendance">
+      <h2 class="heading">Mark Your <span style="color:var(--accent)">Attendance</span></h2>
+
+      <div class="input-box">
+        <input id="att-name" type="text" placeholder="Your full name" aria-label="Your full name">
+        <input id="att-email" type="email" placeholder="Email (optional)" aria-label="Email">
+        <input id="att-photo" type="file" accept="image/*" aria-label="Upload photo">
+        <button id="att-mark" class="cta">Mark Attendance</button>
+      </div>
+
+      <div id="att-result" class="result" style="display:none">
+        <img id="att-preview" src="images/avatar-placeholder.png" alt="Member photo">
+        <div>
+          <div id="att-result-name" style="font-weight:700;font-size:1.6rem"></div>
+          <div id="att-result-time" class="sub" style="margin-top:.4rem"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CHAT & MODAL -->
+  <button class="chat-btn" id="chatBtn" aria-label="Open chat"><i class='bx bx-chat'></i></button>
+
+  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with owner">
+    <div class="chat-header"><strong>Chat with Owner</strong><button id="chatClose" aria-label="Close" style="background:none;border:none;font-weight:800;cursor:pointer">×</button></div>
+    <div class="chat-body" id="chatBody">
+      <div style="background:#111;padding:.8rem;border-radius:8px;align-self:flex-start">Hi! Need a diet plan? Ask me anything.</div>
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" placeholder="Type your question..." aria-label="Chat input">
+      <button id="chatSend" aria-label="Send chat">Send</button>
+    </div>
+  </div>
+
+  <!-- Modal (join) -->
+  <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;align-items:center;justify-content:center">
+    <div style="background:var(--panel);padding:1.6rem;border-radius:12px;max-width:420px;width:92%;border:1px solid rgba(255,255,255,0.03)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <h2>Join Royal <span style="color:var(--accent)">Fitness</span></h2>
+        <button id="modalClose" style="background:none;border:none;color:var(--accent);font-size:1.8rem;cursor:pointer">×</button>
+      </div>
+
+      <form id="joinForm">
+        <input required placeholder="Full name" name="name" style="width:100%;padding:1rem;border-radius:8px;border:1px solid rgba(255,255,255,0.04);margin-bottom:1rem">
+        <input required type="email" placeholder="Email" name="email" style="width:100%;padding:1rem;border-radius:8px;border:1px solid rgba(255,255,255,0.04);margin-bottom:1rem">
+        <div style="display:flex;gap:.8rem">
+          <button type="submit" class="btn-primary" style="flex:1">Register</button>
+          <button type="button" id="modalCancel" class="btn-outline" style="flex:1">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap" style="padding-top:1rem;padding-bottom:2rem">
+      <div class="socials">
+        <a href="#"><i class='bx bxl-facebook'></i></a>
+        <a href="#"><i class='bx bxl-instagram'></i></a>
+        <a href="#"><i class='bx bxl-whatsapp'></i></a>
+      </div>
+      <p style="text-align:center;margin-top:1.2rem;color:var(--muted)">&copy; Crave CraveBody 2025 — All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- Scripts (cleaned) -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({ duration:900, once:true });
+
+    // Typed small tagline (applies to invisible sub, but keeps resource light)
+    try {
+      new Typed('.sub', { strings: ['Personalized programs for all levels.','Certified trainers & tailored plans.','Results-driven & safe training.'], typeSpeed:45, backSpeed:35, backDelay:1600, loop:true});
+    } catch(e){/* ignore if Typed fails */}
+
+    // Simple responsive menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const navList = document.getElementById('nav-list');
+    menuBtn?.addEventListener('click', () => {
+      const shown = navList.style.display === 'flex';
+      navList.style.display = shown ? 'none' : 'flex';
+      if(!shown) { navList.style.flexDirection = 'column'; navList.style.position = 'absolute'; navList.style.right = '2.6rem'; navList.style.top = '72px'; navList.style.background = 'var(--panel)'; navList.style.padding = '1rem'; navList.style.borderRadius = '10px'; }
+    });
+
+    // Join modal
+    const joinBtn = document.getElementById('joinBtn');
+    const modal = document.getElementById('modal');
+    const modalClose = document.getElementById('modalClose');
+    const modalCancel = document.getElementById('modalCancel');
+    joinBtn?.addEventListener('click', (e) => { e.preventDefault(); modal.style.display = 'flex'; });
+    modalClose?.addEventListener('click', () => modal.style.display = 'none');
+    modalCancel?.addEventListener('click', () => modal.style.display = 'none');
+    window.addEventListener('click', (ev) => { if(ev.target === modal) modal.style.display = 'none'; });
+
+    // Chatbox
+    const chatBtn = document.getElementById('chatBtn');
+    const chatPanel = document.getElementById('chatPanel');
+    const chatClose = document.getElementById('chatClose');
+    const chatSend = document.getElementById('chatSend');
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+
+    chatBtn?.addEventListener('click', () => { chatPanel.style.display = 'flex'; chatBtn.style.display = 'none'; });
+    chatClose?.addEventListener('click', () => { chatPanel.style.display = 'none'; chatBtn.style.display = 'flex'; });
+    (chatSend)?.addEventListener('click', sendChat);
+    chatInput?.addEventListener('keydown', e => { if(e.key === 'Enter') sendChat(); });
+
+    function sendChat(){
+      const text = chatInput?.value?.trim();
+      if(!text) return;
+      const u = document.createElement('div'); u.style.alignSelf='flex-end'; u.style.background='#222'; u.style.padding='.8rem'; u.style.borderRadius='8px'; u.textContent = text;
+      chatBody.appendChild(u); chatInput.value=''; chatBody.scrollTop = chatBody.scrollHeight;
+      setTimeout(()=>{ const r = document.createElement('div'); r.style.alignSelf='flex-start'; r.style.background='#111'; r.style.padding='.8rem'; r.style.borderRadius='8px'; r.textContent='Thanks! Our trainer will suggest a plan soon. Stay hydrated!'; chatBody.appendChild(r); chatBody.scrollTop = chatBody.scrollHeight; },800);
+    }
+
+    // Attendance preview & mark
+    const attPhoto = document.getElementById('att-photo');
+    const attMark = document.getElementById('att-mark');
+    const attResult = document.getElementById('att-result');
+    const attPreview = document.getElementById('att-preview');
+    const attName = document.getElementById('att-name');
+    const attResultName = document.getElementById('att-result-name');
+    const attResultTime = document.getElementById('att-result-time');
+
+    attPhoto?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if(!f) return;
+      attPreview.src = URL.createObjectURL(f);
+    });
+
+    attMark?.addEventListener('click', () => {
+      const name = attName.value?.trim();
+      if(!name){ alert('Please enter your name'); return; }
+      const now = new Date();
+      attResultName.textContent = name;
+      attResultTime.textContent = `Marked at ${now.toLocaleString()}`;
+      attResult.style.display = 'flex';
+    });
+
+    // Ensure nav shown on resize for large screens
+    window.addEventListener('resize', () => { if(window.innerWidth > 1000) navList.style.display = 'flex'; else navList.style.display = 'none'; });
+  </script>
+</body>
+</html>
